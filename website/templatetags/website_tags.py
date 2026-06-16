@@ -1,7 +1,14 @@
+import re
 from django import template
 from django.utils.safestring import mark_safe
 
 register = template.Library()
+
+
+@register.filter
+def strip_lang_prefix(path):
+    """Remove /xx/ language prefix from URL path so language switch stays on same page."""
+    return re.sub(r'^/[a-z]{2}(-[a-z]+)?/', '/', str(path))
 
 
 @register.filter

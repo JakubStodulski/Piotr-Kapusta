@@ -151,31 +151,6 @@
             <p class="section-subtitle text-white-50">{% trans "Zapraszamy do galerii zdjęć z naszej kancelarii" %}</p>
         </div>
         <div class="row g-3">
-            <!-- Static gallery with provided images -->
-            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="0">
-                <a href="{% static 'website/images/office_lamp.jpg' %}" class="glightbox gallery-item-link" data-gallery="gallery-preview" data-description="{% trans 'Kancelaria Radcy Prawnego Piotr Kapusta' %}">
-                    <div class="gallery-thumb">
-                        <img src="{% static 'website/images/office_lamp.jpg' %}" alt="{% trans 'Kancelaria' %}" class="img-fluid w-100">
-                        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
-                <a href="{% static 'website/images/gavel.jpg' %}" class="glightbox gallery-item-link" data-gallery="gallery-preview" data-description="{% trans 'Prawo i sprawiedliwość' %}">
-                    <div class="gallery-thumb">
-                        <img src="{% static 'website/images/gavel.jpg' %}" alt="{% trans 'Prawo' %}" class="img-fluid w-100">
-                        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-                    </div>
-                </a>
-            </div>
-            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
-                <a href="{% static 'website/images/piotr_grey.jpg' %}" class="glightbox gallery-item-link" data-gallery="gallery-preview" data-description="Piotr Kapusta - {% trans 'Radca Prawny' %}">
-                    <div class="gallery-thumb">
-                        <img src="{% static 'website/images/piotr_grey.jpg' %}" alt="Piotr Kapusta" class="img-fluid w-100">
-                        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
-                    </div>
-                </a>
-            </div>
             {% for img in gallery_images %}
             <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}50">
                 <a href="{{ img.image.url }}" class="glightbox gallery-item-link" data-gallery="gallery-preview" data-description="{{ img.title }}">
@@ -184,6 +159,11 @@
                         <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
                     </div>
                 </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-white-50 py-5">
+                <i class="bi bi-images display-4 mb-3 d-block opacity-25"></i>
+                <p>{% trans "Galeria jest w przygotowaniu." %}</p>
             </div>
             {% endfor %}
         </div>

@@ -1,4 +1,4 @@
-{% load i18n static %}
+{% load i18n static website_tags %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
@@ -57,11 +57,22 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">{% trans "Kontakt" %}</a>
                 </li>
             </ul>
+            <!-- Admin & user links -->
+            {% if user.is_staff %}
+            <div class="d-flex align-items-center me-2">
+                <a href="{% url 'admin:index' %}" class="btn btn-sm btn-outline-warning me-1" title="Panel administracyjny">
+                    <i class="bi bi-shield-lock-fill me-1"></i>Admin
+                </a>
+                <a href="{% url 'admin:logout' %}" class="btn btn-sm btn-outline-danger" title="Wyloguj">
+                    <i class="bi bi-box-arrow-right"></i>
+                </a>
+            </div>
+            {% endif %}
             <!-- Language switcher -->
             <div class="d-flex align-items-center gap-2">
                 <form action="{% url 'set_language' %}" method="post" id="langForm">
                     {% csrf_token %}
-                    <input name="next" type="hidden" value="{{ request.path }}">
+                    <input name="next" type="hidden" value="{{ request.path|strip_lang_prefix }}">
                     <div class="d-flex gap-1">
                         <button type="submit" name="language" value="pl" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'pl' %}active{% endif %}" title="Polski">
                             🇵🇱
@@ -155,7 +166,7 @@
                 <!-- Footer language switcher -->
                 <form action="{% url 'set_language' %}" method="post" class="mt-3">
                     {% csrf_token %}
-                    <input name="next" type="hidden" value="{{ request.path }}">
+                    <input name="next" type="hidden" value="{{ request.path|strip_lang_prefix }}">
                     <div class="d-flex gap-2 align-items-center">
                         <small class="text-muted">{% trans "Język:" %}</small>
                         <button type="submit" name="language" value="pl" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'pl' %}active{% endif %}">🇵🇱 PL</button>
