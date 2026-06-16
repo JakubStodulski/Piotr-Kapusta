@@ -15,6 +15,11 @@ CSRF_TRUSTED_ORIGINS = (
     ["http://localhost:5000", "http://127.0.0.1:5000"]
 )
 
+# Disable headers that block iframe embedding in Replit preview
+SECURE_CROSS_ORIGIN_OPENER_POLICY = None
+SECURE_REFERRER_POLICY = None
+SECURE_CONTENT_TYPE_NOSNIFF = False
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
