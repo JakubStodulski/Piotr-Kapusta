@@ -1,0 +1,201 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Piotr Kapusta - Radca Prawny{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ site_settings.meta_description|default:'Kancelaria Radcy Prawnego Piotr Kapusta - profesjonalna obsługa prawna.' }}{% endblock %}">
+    <meta name="keywords" content="{{ site_settings.meta_keywords|default:'radca prawny, kancelaria, prawo, Ząbkowice Śląskie' }}">
+    <meta name="author" content="Piotr Kapusta">
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}Piotr Kapusta - Radca Prawny{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Profesjonalna obsługa prawna{% endblock %}">
+    <meta property="og:type" content="website">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- AOS Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- GLightbox -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'website/css/main.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNavbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">
+            <i class="bi bi-scales me-2"></i>Piotr Kapusta
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">{% trans "Strona główna" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">{% trans "O mnie" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'services' %}">{% trans "Usługi" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'gallery' %}active{% endif %}" href="{% url 'gallery' %}">{% trans "Galeria" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'blog' or request.resolver_match.url_name == 'blog_detail' %}active{% endif %}" href="{% url 'blog' %}">{% trans "Blog" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">{% trans "Kontakt" %}</a>
+                </li>
+            </ul>
+            <!-- Language switcher -->
+            <div class="d-flex align-items-center gap-2">
+                <form action="{% url 'set_language' %}" method="post" id="langForm">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.path }}">
+                    <div class="d-flex gap-1">
+                        <button type="submit" name="language" value="pl" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'pl' %}active{% endif %}" title="Polski">
+                            🇵🇱
+                        </button>
+                        <button type="submit" name="language" value="en" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'en' %}active{% endif %}" title="English">
+                            🇬🇧
+                        </button>
+                        <button type="submit" name="language" value="de" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'de' %}active{% endif %}" title="Deutsch">
+                            🇩🇪
+                        </button>
+                        <button type="submit" name="language" value="ko" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'ko' %}active{% endif %}" title="한국어">
+                            🇰🇷
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Messages -->
+{% if messages %}
+<div class="messages-container" style="margin-top:80px; position:fixed; top:0; right:1rem; z-index:9999; width:350px;">
+    {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show shadow" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Main Content -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- Footer -->
+<footer class="footer-section py-5 mt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-scales me-2 text-gold"></i>Piotr Kapusta
+                </h5>
+                <p class="text-muted small">{% trans "Radca Prawny" %} — {% trans "Profesjonalna obsługa prawna dla osób fizycznych i przedsiębiorców." %}</p>
+                <div class="social-links mt-3">
+                    {% if site_settings.facebook_url %}
+                    <a href="{{ site_settings.facebook_url }}" target="_blank" class="social-link me-2"><i class="bi bi-facebook"></i></a>
+                    {% endif %}
+                    {% if site_settings.linkedin_url %}
+                    <a href="{{ site_settings.linkedin_url }}" target="_blank" class="social-link me-2"><i class="bi bi-linkedin"></i></a>
+                    {% endif %}
+                    {% if site_settings.twitter_url %}
+                    <a href="{{ site_settings.twitter_url }}" target="_blank" class="social-link me-2"><i class="bi bi-twitter-x"></i></a>
+                    {% endif %}
+                    {% if site_settings.instagram_url %}
+                    <a href="{{ site_settings.instagram_url }}" target="_blank" class="social-link me-2"><i class="bi bi-instagram"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <h6 class="fw-bold mb-3 text-uppercase letter-spacing">{% trans "Szybkie linki" %}</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="{% url 'home' %}"><i class="bi bi-chevron-right me-1"></i>{% trans "Strona główna" %}</a></li>
+                    <li><a href="{% url 'about' %}"><i class="bi bi-chevron-right me-1"></i>{% trans "O mnie" %}</a></li>
+                    <li><a href="{% url 'services' %}"><i class="bi bi-chevron-right me-1"></i>{% trans "Usługi" %}</a></li>
+                    <li><a href="{% url 'gallery' %}"><i class="bi bi-chevron-right me-1"></i>{% trans "Galeria" %}</a></li>
+                    <li><a href="{% url 'blog' %}"><i class="bi bi-chevron-right me-1"></i>{% trans "Blog" %}</a></li>
+                    <li><a href="{% url 'contact' %}"><i class="bi bi-chevron-right me-1"></i>{% trans "Kontakt" %}</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-5 col-md-12" data-aos="fade-up" data-aos-delay="200">
+                <h6 class="fw-bold mb-3 text-uppercase letter-spacing">{% trans "Kontakt" %}</h6>
+                <ul class="list-unstyled footer-contact">
+                    {% if site_settings %}
+                    <li class="mb-2">
+                        <i class="bi bi-telephone-fill text-gold me-2"></i>
+                        <a href="tel:{{ site_settings.phone|cut:' ' }}">{{ site_settings.phone }}</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-envelope-fill text-gold me-2"></i>
+                        <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-geo-alt-fill text-gold me-2"></i>
+                        <span>{{ site_settings.address|linebreaksbr }}</span>
+                    </li>
+                    {% endif %}
+                </ul>
+                <!-- Footer language switcher -->
+                <form action="{% url 'set_language' %}" method="post" class="mt-3">
+                    {% csrf_token %}
+                    <input name="next" type="hidden" value="{{ request.path }}">
+                    <div class="d-flex gap-2 align-items-center">
+                        <small class="text-muted">{% trans "Język:" %}</small>
+                        <button type="submit" name="language" value="pl" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'pl' %}active{% endif %}">🇵🇱 PL</button>
+                        <button type="submit" name="language" value="en" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'en' %}active{% endif %}">🇬🇧 EN</button>
+                        <button type="submit" name="language" value="de" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'de' %}active{% endif %}">🇩🇪 DE</button>
+                        <button type="submit" name="language" value="ko" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'ko' %}active{% endif %}">🇰🇷 KO</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <hr class="mt-4 border-secondary">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start">
+                <small class="text-muted">© {% now "Y" %} Piotr Kapusta — {% trans "Kancelaria Radcy Prawnego" %}. {% trans "Wszelkie prawa zastrzeżone." %}</small>
+            </div>
+            <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+                <small class="text-muted">
+                    <a href="{% url 'django.contrib.sitemaps.views.sitemap' %}" class="text-muted text-decoration-none me-2">Sitemap</a>
+                    <a href="{% url 'robots_txt' %}" class="text-muted text-decoration-none">Robots.txt</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scroll to top -->
+<button class="scroll-top-btn" id="scrollTopBtn" title="{% trans 'Przewiń na górę' %}">
+    <i class="bi bi-arrow-up-short"></i>
+</button>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<!-- GLightbox -->
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{% static 'website/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,119 @@
+{% extends 'website/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Usługi" %} | Piotr Kapusta - {% trans "Radca Prawny" %}{% endblock %}
+{% block meta_description %}{% trans "Usługi prawne kancelarii Piotr Kapusta: prawo cywilne, gospodarcze, pracy, rodzinne, nieruchomości, windykacja." %}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero" style="background-image:url('{% static 'website/images/gavel.jpg' %}');">
+    <div class="page-hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white py-5">
+        <div data-aos="fade-up">
+            <h1 class="display-4 fw-bold mb-3">{% trans "Zakres usług" %}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-gold text-decoration-none">{% trans "Strona główna" %}</a></li>
+                    <li class="breadcrumb-item active text-white-50">{% trans "Usługi" %}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">{% trans "Oferta" %}</span>
+            <h2 class="section-title">{% trans "Profesjonalna obsługa prawna" %}</h2>
+            <p class="section-subtitle text-muted">{% trans "Oferuję kompleksową pomoc prawną w wielu dziedzinach prawa. Każda sprawa jest traktowana indywidualnie." %}</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+                <div class="service-card service-card-lg h-100">
+                    {% if service.image %}
+                    <div class="service-card-img">
+                        <img src="{{ service.image.url }}" alt="{{ service.title }}" class="img-fluid w-100">
+                    </div>
+                    {% else %}
+                    <div class="service-card-img-placeholder d-flex align-items-center justify-content-center">
+                        <i class="bi {{ service.icon }} service-icon-lg text-gold"></i>
+                    </div>
+                    {% endif %}
+                    <div class="service-card-content p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="service-icon-sm"><i class="bi {{ service.icon }} text-gold"></i></div>
+                            <h5 class="service-title fw-bold mb-0">{{ service.title }}</h5>
+                        </div>
+                        <p class="text-muted mb-3">{{ service.description }}</p>
+                        {% if service.price %}
+                        <div class="service-price-badge mb-3">
+                            <i class="bi bi-tag-fill text-gold me-1"></i>
+                            <strong class="text-gold">{{ service.price }}</strong>
+                        </div>
+                        {% endif %}
+                        <a href="{% url 'contact' %}" class="btn btn-outline-gold btn-sm">
+                            <i class="bi bi-chat-dots me-1"></i>{% trans "Umów konsultację" %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-briefcase display-1 text-muted opacity-50 mb-3 d-block"></i>
+                <h5 class="text-muted">{% trans "Brak usług" %}</h5>
+                <p class="text-muted">{% trans "Dodaj usługi przez panel administracyjny." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Me -->
+<section class="section-padding">
+    <div class="container">
+        <div class="section-header text-center mb-5" data-aos="fade-up">
+            <span class="section-badge">{% trans "Dlaczego ja?" %}</span>
+            <h2 class="section-title">{% trans "Profesjonalizm i zaufanie" %}</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6 text-center" data-aos="zoom-in">
+                <div class="why-item"><i class="bi bi-shield-check-fill text-gold display-4 mb-3 d-block"></i>
+                    <h6 class="fw-bold">{% trans "Bezpieczeństwo" %}</h6>
+                    <p class="text-muted small">{% trans "Pełna dyskrecja i ochrona Twoich danych" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center" data-aos="zoom-in" data-aos-delay="100">
+                <div class="why-item"><i class="bi bi-clock-history text-gold display-4 mb-3 d-block"></i>
+                    <h6 class="fw-bold">{% trans "Punktualność" %}</h6>
+                    <p class="text-muted small">{% trans "Dotrzymuję terminów i zobowiązań" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center" data-aos="zoom-in" data-aos-delay="200">
+                <div class="why-item"><i class="bi bi-person-hearts text-gold display-4 mb-3 d-block"></i>
+                    <h6 class="fw-bold">{% trans "Indywidualne podejście" %}</h6>
+                    <p class="text-muted small">{% trans "Każdą sprawę traktuję z pełnym zaangażowaniem" %}</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 text-center" data-aos="zoom-in" data-aos-delay="300">
+                <div class="why-item"><i class="bi bi-graph-up-arrow text-gold display-4 mb-3 d-block"></i>
+                    <h6 class="fw-bold">{% trans "Skuteczność" %}</h6>
+                    <p class="text-muted small">{% trans "Wysoki wskaźnik wygranych spraw" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-dark py-5 text-center">
+    <div class="container" data-aos="fade-up">
+        <h3 class="text-white fw-bold mb-3">{% trans "Potrzebujesz porady prawnej?" %}</h3>
+        <p class="text-white-50 mb-4">{% trans "Zadzwoń lub napisz — pierwsza konsultacja jest bezpłatna." %}</p>
+        <a href="tel:790655900" class="btn btn-gold btn-lg px-5 me-3"><i class="bi bi-telephone-fill me-2"></i>790 655 900</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-5"><i class="bi bi-envelope me-2"></i>{% trans "Napisz" %}</a>
+    </div>
+</section>
+
+{% endblock %}

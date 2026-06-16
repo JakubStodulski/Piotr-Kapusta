@@ -1,0 +1,311 @@
+# English translations
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-01-01 00:00+0000\n"
+"PO-Revision-Date: 2024-01-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Strona główna"
+msgstr "Home"
+
+msgid "O mnie"
+msgstr "About Me"
+
+msgid "Usługi"
+msgstr "Services"
+
+msgid "Galeria"
+msgstr "Gallery"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Kontakt"
+msgstr "Contact"
+
+msgid "Radca Prawny"
+msgstr "Legal Counsel"
+
+msgid "Licencjonowany Radca Prawny"
+msgstr "Licensed Legal Counsel"
+
+msgid "Radca Prawny | Profesjonalna obsługa prawna"
+msgstr "Legal Counsel | Professional Legal Services"
+
+msgid "Zapewniam kompleksową obsługę prawną dla osób fizycznych i przedsiębiorców. Doświadczenie, profesjonalizm i indywidualne podejście do każdej sprawy."
+msgstr "I provide comprehensive legal services for individuals and businesses. Experience, professionalism and individual approach to every case."
+
+msgid "Skontaktuj się"
+msgstr "Contact Me"
+
+msgid "Nasze usługi"
+msgstr "Our Services"
+
+msgid "lat doświadczenia"
+msgstr "years of experience"
+
+msgid "obsłużonych klientów"
+msgstr "satisfied clients"
+
+msgid "skuteczność"
+msgstr "success rate"
+
+msgid "Czym się zajmuję"
+msgstr "What I Do"
+
+msgid "Zakres usług prawnych"
+msgstr "Legal Services"
+
+msgid "Kompleksowa obsługa prawna dopasowana do Twoich potrzeb"
+msgstr "Comprehensive legal services tailored to your needs"
+
+msgid "Zapytaj o usługę"
+msgstr "Ask About Service"
+
+msgid "Brak usług. Dodaj je przez panel administracyjny."
+msgstr "No services. Add them via the admin panel."
+
+msgid "Zobacz wszystkie usługi"
+msgstr "View All Services"
+
+msgid "Biografia"
+msgstr "Biography"
+
+msgid "Certyfikowany"
+msgstr "Certified"
+
+msgid "Poznaj mnie lepiej"
+msgstr "Learn More About Me"
+
+msgid "Zdjęcia"
+msgstr "Photos"
+
+msgid "Galeria"
+msgstr "Gallery"
+
+msgid "Zapraszamy do galerii zdjęć z naszej kancelarii"
+msgstr "Welcome to our law firm gallery"
+
+msgid "Zobacz całą galerię"
+msgstr "View Full Gallery"
+
+msgid "Aktualności"
+msgstr "News"
+
+msgid "Blog prawniczy"
+msgstr "Legal Blog"
+
+msgid "Najnowsze artykuły i aktualności prawne"
+msgstr "Latest legal articles and news"
+
+msgid "Przejdź do bloga"
+msgstr "Go to Blog"
+
+msgid "Opinie"
+msgstr "Reviews"
+
+msgid "Co mówią klienci"
+msgstr "What Clients Say"
+
+msgid "Opinie klientów, którym już pomogłem"
+msgstr "Reviews from clients I have helped"
+
+msgid "Potrzebujesz pomocy prawnej?"
+msgstr "Need Legal Help?"
+
+msgid "Skontaktuj się ze mną. Pierwsza konsultacja jest bezpłatna."
+msgstr "Contact me. The first consultation is free."
+
+msgid "Napisz do mnie"
+msgstr "Write to Me"
+
+msgid "Język:"
+msgstr "Language:"
+
+msgid "Szybkie linki"
+msgstr "Quick Links"
+
+msgid "Wszelkie prawa zastrzeżone."
+msgstr "All rights reserved."
+
+msgid "Kancelaria Radcy Prawnego"
+msgstr "Law Office"
+
+msgid "Profesjonalna obsługa prawna dla osób fizycznych i przedsiębiorców."
+msgstr "Professional legal services for individuals and businesses."
+
+msgid "Przewiń na górę"
+msgstr "Scroll to top"
+
+msgid "Formularz"
+msgstr "Form"
+
+msgid "Wyślij wiadomość"
+msgstr "Send Message"
+
+msgid "Wypełnij formularz, a odezwiemy się najszybciej jak to możliwe."
+msgstr "Fill out the form and we will get back to you as soon as possible."
+
+msgid "Wyrażam zgodę na przetwarzanie danych osobowych w celu odpowiedzi na zapytanie."
+msgstr "I consent to the processing of my personal data to respond to this inquiry."
+
+msgid "Lokalizacja"
+msgstr "Location"
+
+msgid "Jak do nas dotrzeć?"
+msgstr "How to Find Us?"
+
+msgid "Telefon"
+msgstr "Phone"
+
+msgid "Adres"
+msgstr "Address"
+
+msgid "Polska"
+msgstr "Poland"
+
+msgid "Godziny pracy"
+msgstr "Opening Hours"
+
+msgid "Pon – Pt: 9:00 – 17:00"
+msgstr "Mon – Fri: 9:00 AM – 5:00 PM"
+
+msgid "Sob – Niedz: zamknięte"
+msgstr "Sat – Sun: closed"
+
+msgid "Zadzwoń teraz"
+msgstr "Call Now"
+
+msgid "Wyślij email"
+msgstr "Send Email"
+
+msgid "Zadzwoń"
+msgstr "Call"
+
+msgid "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się wkrótce."
+msgstr "Thank you! Your message has been sent. We will contact you soon."
+
+msgid "Wystąpił błąd. Sprawdź formularz i spróbuj ponownie."
+msgstr "An error occurred. Please check the form and try again."
+
+msgid "Doświadczenie zawodowe"
+msgstr "Professional Experience"
+
+msgid "Osiągnięcia"
+msgstr "Achievements"
+
+msgid "Lat doświadczenia"
+msgstr "Years of Experience"
+
+msgid "Zadowolonych klientów"
+msgstr "Satisfied Clients"
+
+msgid "Skuteczność"
+msgstr "Success Rate"
+
+msgid "Czas odpowiedzi"
+msgstr "Response Time"
+
+msgid "Kancelaria"
+msgstr "Law Office"
+
+msgid "Nasza kancelaria"
+msgstr "Our Law Office"
+
+msgid "Kancelaria Radcy Prawnego Piotr Kapusta mieści się w Ząbkowicach Śląskich. Zapraszamy do kontaktu i wizyty osobistej."
+msgstr "The Law Office of Piotr Kapusta is located in Ząbkowice Śląskie. We invite you to contact us or visit in person."
+
+msgid "Pon–Pt: 9:00 – 17:00"
+msgstr "Mon–Fri: 9:00 AM – 5:00 PM"
+
+msgid "Umów wizytę"
+msgstr "Book Appointment"
+
+msgid "Kancelaria Radcy Prawnego Piotr Kapusta"
+msgstr "Law Office of Piotr Kapusta"
+
+msgid "Prawo i sprawiedliwość"
+msgstr "Law and Justice"
+
+msgid "Wszystkie"
+msgstr "All"
+
+msgid "Brak wpisów"
+msgstr "No posts"
+
+msgid "Wkrótce pojawią się artykuły prawnicze."
+msgstr "Legal articles will appear soon."
+
+msgid "Udostępnij:"
+msgstr "Share:"
+
+msgid "Powiązane artykuły"
+msgstr "Related Articles"
+
+msgid "Oferta"
+msgstr "Offer"
+
+msgid "Profesjonalna obsługa prawna"
+msgstr "Professional Legal Services"
+
+msgid "Oferuję kompleksową pomoc prawną w wielu dziedzinach prawa. Każda sprawa jest traktowana indywidualnie."
+msgstr "I offer comprehensive legal assistance in many areas of law. Each case is treated individually."
+
+msgid "Umów konsultację"
+msgstr "Book Consultation"
+
+msgid "Brak usług"
+msgstr "No Services"
+
+msgid "Dodaj usługi przez panel administracyjny."
+msgstr "Add services via the admin panel."
+
+msgid "Dlaczego ja?"
+msgstr "Why Choose Me?"
+
+msgid "Profesjonalizm i zaufanie"
+msgstr "Professionalism and Trust"
+
+msgid "Bezpieczeństwo"
+msgstr "Security"
+
+msgid "Pełna dyskrecja i ochrona Twoich danych"
+msgstr "Full discretion and protection of your data"
+
+msgid "Punktualność"
+msgstr "Punctuality"
+
+msgid "Dotrzymuję terminów i zobowiązań"
+msgstr "I meet deadlines and commitments"
+
+msgid "Indywidualne podejście"
+msgstr "Individual Approach"
+
+msgid "Każdą sprawę traktuję z pełnym zaangażowaniem"
+msgstr "I treat every case with full commitment"
+
+msgid "Skuteczność"
+msgstr "Effectiveness"
+
+msgid "Wysoki wskaźnik wygranych spraw"
+msgstr "High rate of winning cases"
+
+msgid "Potrzebujesz porady prawnej?"
+msgstr "Need Legal Advice?"
+
+msgid "Zadzwoń lub napisz — pierwsza konsultacja jest bezpłatna."
+msgstr "Call or write — first consultation is free."
+
+msgid "Napisz"
+msgstr "Write"
+
+msgid "Mapa - Kancelaria Radcy Prawnego"
+msgstr "Map - Law Office"

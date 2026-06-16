@@ -1,0 +1,79 @@
+{% extends 'website/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Blog" %} | Piotr Kapusta - {% trans "Radca Prawny" %}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero" style="background-image:url('{% static 'website/images/gavel.jpg' %}');">
+    <div class="page-hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white py-5">
+        <div data-aos="fade-up">
+            <h1 class="display-4 fw-bold mb-3">{% trans "Blog prawniczy" %}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-gold text-decoration-none">{% trans "Strona główna" %}</a></li>
+                    <li class="breadcrumb-item active text-white-50">{% trans "Blog" %}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <!-- Category filter -->
+        {% if categories %}
+        <div class="text-center mb-5" data-aos="fade-up">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{% url 'blog' %}" class="btn {% if not active_category %}btn-gold{% else %}btn-outline-secondary{% endif %} btn-sm px-4">{% trans "Wszystkie" %}</a>
+                {% for cat in categories %}
+                <a href="{% url 'blog' %}?category={{ cat.slug }}" class="btn {% if active_category == cat.slug %}btn-gold{% else %}btn-outline-secondary{% endif %} btn-sm px-4">{{ cat.name }}</a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+                <article class="blog-card h-100">
+                    {% if post.image %}
+                    <div class="blog-card-img">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid w-100">
+                    </div>
+                    {% else %}
+                    <div class="blog-card-img blog-card-img-default d-flex align-items-center justify-content-center">
+                        <i class="bi bi-newspaper display-4 text-gold opacity-50"></i>
+                    </div>
+                    {% endif %}
+                    <div class="blog-card-body p-4">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            {% if post.category %}
+                            <span class="badge badge-gold">{{ post.category.name }}</span>
+                            {% endif %}
+                            <small class="text-muted ms-auto"><i class="bi bi-calendar3 me-1"></i>{{ post.published_at|date:"d.m.Y" }}</small>
+                        </div>
+                        <h5 class="blog-card-title fw-bold mb-2">{{ post.title }}</h5>
+                        <p class="text-muted small mb-3">{{ post.excerpt|default:post.content|truncatewords:25 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            {% if post.author %}
+                            <small class="text-muted"><i class="bi bi-person me-1"></i>{{ post.author.get_full_name|default:post.author.username }}</small>
+                            {% endif %}
+                            <a href="{{ post.get_absolute_url }}" class="btn btn-sm btn-outline-gold">{% trans "Czytaj dalej" %} <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-newspaper display-1 text-muted opacity-50 mb-3 d-block"></i>
+                <h5 class="text-muted">{% trans "Brak wpisów" %}</h5>
+                <p class="text-muted">{% trans "Wkrótce pojawią się artykuły prawnicze." %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

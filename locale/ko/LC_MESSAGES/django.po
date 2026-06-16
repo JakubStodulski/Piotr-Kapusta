@@ -1,0 +1,225 @@
+# Korean translations
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Strona główna"
+msgstr "홈"
+
+msgid "O mnie"
+msgstr "소개"
+
+msgid "Usługi"
+msgstr "서비스"
+
+msgid "Galeria"
+msgstr "갤러리"
+
+msgid "Blog"
+msgstr "블로그"
+
+msgid "Kontakt"
+msgstr "연락처"
+
+msgid "Radca Prawny"
+msgstr "법률 고문"
+
+msgid "Licencjonowany Radca Prawny"
+msgstr "공인 법률 고문"
+
+msgid "Radca Prawny | Profesjonalna obsługa prawna"
+msgstr "법률 고문 | 전문 법률 서비스"
+
+msgid "Zapewniam kompleksową obsługę prawną dla osób fizycznych i przedsiębiorców. Doświadczenie, profesjonalizm i indywidualne podejście do każdej sprawy."
+msgstr "개인 및 기업을 위한 종합 법률 서비스를 제공합니다. 경험, 전문성, 그리고 각 사건에 대한 개별적 접근."
+
+msgid "Skontaktuj się"
+msgstr "문의하기"
+
+msgid "Nasze usługi"
+msgstr "서비스 보기"
+
+msgid "lat doświadczenia"
+msgstr "년 경력"
+
+msgid "obsłużonych klientów"
+msgstr "명의 고객"
+
+msgid "skuteczność"
+msgstr "성공률"
+
+msgid "Czym się zajmuję"
+msgstr "전문 분야"
+
+msgid "Zakres usług prawnych"
+msgstr "법률 서비스"
+
+msgid "Kompleksowa obsługa prawna dopasowana do Twoich potrzeb"
+msgstr "귀하의 필요에 맞춘 종합 법률 서비스"
+
+msgid "Zapytaj o usługę"
+msgstr "서비스 문의"
+
+msgid "Zobacz wszystkie usługi"
+msgstr "모든 서비스 보기"
+
+msgid "Biografia"
+msgstr "소개"
+
+msgid "Certyfikowany"
+msgstr "공인"
+
+msgid "Poznaj mnie lepiej"
+msgstr "더 알아보기"
+
+msgid "Zdjęcia"
+msgstr "사진"
+
+msgid "Zapraszamy do galerii zdjęć z naszej kancelarii"
+msgstr "법률 사무소 갤러리에 오신 것을 환영합니다"
+
+msgid "Zobacz całą galerię"
+msgstr "전체 갤러리 보기"
+
+msgid "Aktualności"
+msgstr "소식"
+
+msgid "Blog prawniczy"
+msgstr "법률 블로그"
+
+msgid "Najnowsze artykuły i aktualności prawne"
+msgstr "최신 법률 기사 및 뉴스"
+
+msgid "Przejdź do bloga"
+msgstr "블로그 보기"
+
+msgid "Opinie"
+msgstr "후기"
+
+msgid "Co mówią klienci"
+msgstr "고객 후기"
+
+msgid "Potrzebujesz pomocy prawnej?"
+msgstr "법률 도움이 필요하신가요?"
+
+msgid "Skontaktuj się ze mną. Pierwsza konsultacja jest bezpłatna."
+msgstr "연락하세요. 첫 상담은 무료입니다."
+
+msgid "Napisz do mnie"
+msgstr "메시지 보내기"
+
+msgid "Język:"
+msgstr "언어:"
+
+msgid "Szybkie linki"
+msgstr "빠른 링크"
+
+msgid "Wszelkie prawa zastrzeżone."
+msgstr "모든 권리 보유."
+
+msgid "Kancelaria Radcy Prawnego"
+msgstr "법률 사무소"
+
+msgid "Przewiń na górę"
+msgstr "위로 스크롤"
+
+msgid "Formularz"
+msgstr "양식"
+
+msgid "Wyślij wiadomość"
+msgstr "메시지 전송"
+
+msgid "Lokalizacja"
+msgstr "위치"
+
+msgid "Jak do nas dotrzeć?"
+msgstr "찾아오시는 방법"
+
+msgid "Telefon"
+msgstr "전화"
+
+msgid "Adres"
+msgstr "주소"
+
+msgid "Polska"
+msgstr "폴란드"
+
+msgid "Godziny pracy"
+msgstr "운영 시간"
+
+msgid "Pon – Pt: 9:00 – 17:00"
+msgstr "월 – 금: 9:00 – 17:00"
+
+msgid "Sob – Niedz: zamknięte"
+msgstr "토 – 일: 휴무"
+
+msgid "Zadzwoń teraz"
+msgstr "지금 전화"
+
+msgid "Wyślij email"
+msgstr "이메일 보내기"
+
+msgid "Zadzwoń"
+msgstr "전화하기"
+
+msgid "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się wkrótce."
+msgstr "감사합니다! 메시지가 전송되었습니다. 곧 연락드리겠습니다."
+
+msgid "Doświadczenie zawodowe"
+msgstr "경력"
+
+msgid "Osiągnięcia"
+msgstr "성취"
+
+msgid "Lat doświadczenia"
+msgstr "경력 연수"
+
+msgid "Zadowolonych klientów"
+msgstr "만족한 고객 수"
+
+msgid "Czas odpowiedzi"
+msgstr "응답 시간"
+
+msgid "Kancelaria"
+msgstr "사무소"
+
+msgid "Umów wizytę"
+msgstr "방문 예약"
+
+msgid "Wszystkie"
+msgstr "전체"
+
+msgid "Czytaj dalej"
+msgstr "더 읽기"
+
+msgid "Powrót do bloga"
+msgstr "블로그로 돌아가기"
+
+msgid "Udostępnij:"
+msgstr "공유:"
+
+msgid "Potrzebujesz porady prawnej?"
+msgstr "법률 조언이 필요하신가요?"
+
+msgid "Napisz"
+msgstr "쓰기"
+
+msgid "Umów konsultację"
+msgstr "상담 예약"
+
+msgid "Bezpieczeństwo"
+msgstr "보안"
+
+msgid "Punktualność"
+msgstr "시간 엄수"
+
+msgid "Indywidualne podejście"
+msgstr "개별 접근"
+
+msgid "Skuteczność"
+msgstr "효율성"

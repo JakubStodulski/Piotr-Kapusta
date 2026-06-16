@@ -1,0 +1,1 @@
+- [Django i18n .mo compilation](django-i18n-mo.md) — msgfmt (gettext) unavailable on NixOS; use `pip install polib` then `po.save_as_mofile()` to compile translations.

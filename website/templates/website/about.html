@@ -1,0 +1,183 @@
+{% extends 'website/base.html' %}
+{% load i18n static website_tags %}
+
+{% block title %}{% trans "O mnie" %} | Piotr Kapusta - {% trans "Radca Prawny" %}{% endblock %}
+{% block meta_description %}{% trans "Piotr Kapusta - doświadczony Radca Prawny. Poznaj moją biografię, doświadczenie zawodowe i osiągnięcia." %}{% endblock %}
+
+{% block content %}
+
+<!-- Page Hero -->
+<section class="page-hero" style="background-image:url('{% static 'website/images/piotr_dark.jpg' %}');">
+    <div class="page-hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white py-5">
+        <div data-aos="fade-up">
+            <h1 class="display-4 fw-bold mb-3">{% trans "O mnie" %}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-gold text-decoration-none">{% trans "Strona główna" %}</a></li>
+                    <li class="breadcrumb-item active text-white-50">{% trans "O mnie" %}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<!-- About Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5" data-aos="fade-right">
+                <div class="about-images-grid">
+                    <img src="{% static 'website/images/piotr_grey.jpg' %}" alt="Piotr Kapusta" class="img-fluid rounded-3 shadow-lg about-img-1">
+                    <img src="{% static 'website/images/piotr_bw.jpg' %}" alt="Piotr Kapusta" class="img-fluid rounded-3 shadow about-img-2">
+                    <div class="about-years-badge">
+                        <span class="years-num text-gold fw-bold">10+</span>
+                        <span class="years-text">{% trans "lat doświadczenia" %}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="150">
+                <span class="section-badge">{% trans "Biografia" %}</span>
+                <h2 class="section-title mt-2 mb-1">Piotr Kapusta</h2>
+                <h5 class="text-gold fw-semibold mb-4">{% trans "Radca Prawny" %}</h5>
+                {% if settings.about_bio %}
+                <p class="lead text-muted mb-4">{{ settings.about_bio }}</p>
+                {% endif %}
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="info-item"><i class="bi bi-telephone-fill text-gold me-2"></i>
+                            {% if site_settings %}<a href="tel:{{ site_settings.phone|cut:' ' }}" class="text-decoration-none text-dark">{{ site_settings.phone }}</a>{% endif %}
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="info-item"><i class="bi bi-envelope-fill text-gold me-2"></i>
+                            {% if site_settings %}<a href="mailto:{{ site_settings.email }}" class="text-decoration-none text-dark">{{ site_settings.email }}</a>{% endif %}
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="info-item"><i class="bi bi-geo-alt-fill text-gold me-2"></i>
+                            {% if site_settings %}{{ site_settings.address|linebreaksbr }}{% endif %}
+                        </div>
+                    </div>
+                </div>
+                <a href="{% url 'contact' %}" class="btn btn-gold px-4 py-3 me-3">
+                    <i class="bi bi-envelope me-2"></i>{% trans "Skontaktuj się" %}
+                </a>
+                <a href="tel:790655900" class="btn btn-outline-dark px-4 py-3">
+                    <i class="bi bi-telephone me-2"></i>{% trans "Zadzwoń" %}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience & Achievements -->
+<section class="section-padding bg-light">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6" data-aos="fade-up">
+                <div class="card border-0 shadow-sm h-100 p-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-circle bg-gold-light me-3"><i class="bi bi-briefcase-fill text-gold fs-4"></i></div>
+                            <h4 class="fw-bold mb-0">{% trans "Doświadczenie zawodowe" %}</h4>
+                        </div>
+                        {% if settings.about_experience %}
+                        <ul class="list-unstyled experience-list">
+                            {% with settings.about_experience|split_lines as lines %}
+                            {% for line in lines %}
+                            <li class="experience-item d-flex align-items-start gap-3 mb-3">
+                                <span class="exp-dot flex-shrink-0"></span>
+                                <span class="text-muted">{{ line }}</span>
+                            </li>
+                            {% endfor %}
+                            {% endwith %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="card border-0 shadow-sm h-100 p-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-circle bg-gold-light me-3"><i class="bi bi-trophy-fill text-gold fs-4"></i></div>
+                            <h4 class="fw-bold mb-0">{% trans "Osiągnięcia" %}</h4>
+                        </div>
+                        {% if settings.about_achievements %}
+                        <ul class="list-unstyled experience-list">
+                            {% with settings.about_achievements|split_lines as lines %}
+                            {% for line in lines %}
+                            <li class="experience-item d-flex align-items-start gap-3 mb-3">
+                                <span class="exp-dot exp-dot-gold flex-shrink-0"></span>
+                                <span class="text-muted">{{ line }}</span>
+                            </li>
+                            {% endfor %}
+                            {% endwith %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3" data-aos="zoom-in">
+                <div class="stat-box">
+                    <div class="stat-number-lg text-gold">10+</div>
+                    <div class="stat-label-lg">{% trans "Lat doświadczenia" %}</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-box">
+                    <div class="stat-number-lg text-gold">500+</div>
+                    <div class="stat-label-lg">{% trans "Zadowolonych klientów" %}</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                <div class="stat-box">
+                    <div class="stat-number-lg text-gold">95%</div>
+                    <div class="stat-label-lg">{% trans "Skuteczność" %}</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                <div class="stat-box">
+                    <div class="stat-number-lg text-gold">24h</div>
+                    <div class="stat-label-lg">{% trans "Czas odpowiedzi" %}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Office Photo Section -->
+<section class="section-padding bg-dark">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="section-badge-light">{% trans "Kancelaria" %}</span>
+                <h2 class="section-title text-white mt-2">{% trans "Nasza kancelaria" %}</h2>
+                <p class="text-white-50 mb-4">{% trans "Kancelaria Radcy Prawnego Piotr Kapusta mieści się w Ząbkowicach Śląskich. Zapraszamy do kontaktu i wizyty osobistej." %}</p>
+                <ul class="list-unstyled text-white-50 mb-4">
+                    <li class="mb-2"><i class="bi bi-clock text-gold me-2"></i>{% trans "Pon–Pt: 9:00 – 17:00" %}</li>
+                    <li class="mb-2"><i class="bi bi-telephone text-gold me-2"></i>790 655 900</li>
+                    <li class="mb-2"><i class="bi bi-envelope text-gold me-2"></i>rpr.piotr.kapusta@gmail.com</li>
+                    <li class="mb-2"><i class="bi bi-geo-alt text-gold me-2"></i>ul. 1 Maja 5/2a, 57-200 Ząbkowice Śląskie</li>
+                </ul>
+                <a href="{% url 'contact' %}" class="btn btn-gold px-4 py-3">{% trans "Umów wizytę" %}</a>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <a href="{% static 'website/images/office_lamp.jpg' %}" class="glightbox">
+                    <img src="{% static 'website/images/office_lamp.jpg' %}" alt="{% trans 'Kancelaria Radcy Prawnego' %}" class="img-fluid rounded-3 shadow-lg w-100">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

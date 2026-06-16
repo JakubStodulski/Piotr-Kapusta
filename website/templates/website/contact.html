@@ -1,0 +1,174 @@
+{% extends 'website/base.html' %}
+{% load i18n static %}
+
+{% block title %}{% trans "Kontakt" %} | Piotr Kapusta - {% trans "Radca Prawny" %}{% endblock %}
+{% block meta_description %}{% trans "Skontaktuj się z Kancelarią Radcy Prawnego Piotr Kapusta. Telefon: 790 655 900, email: rpr.piotr.kapusta@gmail.com" %}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero" style="background-image:url('{% static 'website/images/office_lamp.jpg' %}');">
+    <div class="page-hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white py-5">
+        <div data-aos="fade-up">
+            <h1 class="display-4 fw-bold mb-3">{% trans "Kontakt" %}</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-gold text-decoration-none">{% trans "Strona główna" %}</a></li>
+                    <li class="breadcrumb-item active text-white-50">{% trans "Kontakt" %}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info Cards -->
+<section class="py-5 bg-gold-gradient">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-3 col-md-6" data-aos="fade-up">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon-wrap"><i class="bi bi-telephone-fill"></i></div>
+                    <h6 class="fw-bold mt-3 mb-1">{% trans "Telefon" %}</h6>
+                    <a href="tel:790655900" class="btn btn-gold btn-sm mt-2 px-4">
+                        <i class="bi bi-telephone me-1"></i>790 655 900
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon-wrap"><i class="bi bi-envelope-fill"></i></div>
+                    <h6 class="fw-bold mt-3 mb-1">{% trans "Email" %}</h6>
+                    <a href="mailto:rpr.piotr.kapusta@gmail.com" class="btn btn-gold btn-sm mt-2 px-3">
+                        <i class="bi bi-envelope me-1"></i>{% trans "Napisz email" %}
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon-wrap"><i class="bi bi-geo-alt-fill"></i></div>
+                    <h6 class="fw-bold mt-3 mb-1">{% trans "Adres" %}</h6>
+                    <p class="text-muted small mb-0">ul. 1 Maja 5/2a<br>57-200 Ząbkowice Śląskie</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="contact-info-card text-center">
+                    <div class="contact-icon-wrap"><i class="bi bi-clock-fill"></i></div>
+                    <h6 class="fw-bold mt-3 mb-1">{% trans "Godziny pracy" %}</h6>
+                    <p class="text-muted small mb-0">{% trans "Pon – Pt: 9:00 – 17:00" %}<br>{% trans "Sob – Niedz: zamknięte" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form + Map -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="section-header mb-4">
+                    <span class="section-badge">{% trans "Formularz" %}</span>
+                    <h2 class="section-title mt-2">{% trans "Wyślij wiadomość" %}</h2>
+                    <p class="text-muted">{% trans "Wypełnij formularz, a odezwiemy się najszybciej jak to możliwe." %}</p>
+                </div>
+                <form method="post" novalidate class="contact-form">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">{{ form.name.label }} <span class="text-danger">*</span></label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                            <div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold">{{ form.email.label }} <span class="text-danger">*</span></label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                            <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="{{ form.phone.id_for_label }}" class="form-label fw-semibold">{{ form.phone.label }}</label>
+                            {{ form.phone }}
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="{{ form.subject.id_for_label }}" class="form-label fw-semibold">{{ form.subject.label }} <span class="text-danger">*</span></label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                            <div class="invalid-feedback d-block">{{ form.subject.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold">{{ form.message.label }} <span class="text-danger">*</span></label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                            <div class="invalid-feedback d-block">{{ form.message.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="privacyCheck" required>
+                                <label class="form-check-label small text-muted" for="privacyCheck">
+                                    {% trans "Wyrażam zgodę na przetwarzanie danych osobowych w celu odpowiedzi na zapytanie." %} <span class="text-danger">*</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-gold btn-lg w-100 py-3">
+                                <i class="bi bi-send-fill me-2"></i>{% trans "Wyślij wiadomość" %}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- Map + Info -->
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="section-header mb-4">
+                    <span class="section-badge">{% trans "Lokalizacja" %}</span>
+                    <h2 class="section-title mt-2">{% trans "Jak do nas dotrzeć?" %}</h2>
+                </div>
+                <!-- Google Maps embed -->
+                <div class="map-container rounded-3 overflow-hidden shadow mb-4" style="height:350px;">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2514.8!2d16.8744!3d50.5867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470e8b8b8b8b8b8b%3A0x1!2sul.%201%20Maja%205%2F2a%2C%2057-200%20Z%C4%85bkowice%20%C5%9Al%C4%85skie!5e0!3m2!1spl!2spl!4v1"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" title="{% trans 'Mapa - Kancelaria Radcy Prawnego' %}">
+                    </iframe>
+                </div>
+                <div class="contact-detail-list">
+                    <div class="contact-detail-item d-flex gap-3 align-items-start mb-3">
+                        <div class="contact-detail-icon flex-shrink-0"><i class="bi bi-geo-alt-fill text-gold fs-4"></i></div>
+                        <div>
+                            <div class="fw-bold">{% trans "Adres" %}</div>
+                            <div class="text-muted">ul. 1 Maja 5/2a<br>57-200 Ząbkowice Śląskie<br>{% trans "Polska" %}</div>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item d-flex gap-3 align-items-start mb-3">
+                        <div class="contact-detail-icon flex-shrink-0"><i class="bi bi-telephone-fill text-gold fs-4"></i></div>
+                        <div>
+                            <div class="fw-bold">{% trans "Telefon" %}</div>
+                            <a href="tel:790655900" class="text-muted text-decoration-none">790 655 900</a>
+                        </div>
+                    </div>
+                    <div class="contact-detail-item d-flex gap-3 align-items-start mb-3">
+                        <div class="contact-detail-icon flex-shrink-0"><i class="bi bi-envelope-fill text-gold fs-4"></i></div>
+                        <div>
+                            <div class="fw-bold">Email</div>
+                            <a href="mailto:rpr.piotr.kapusta@gmail.com" class="text-muted text-decoration-none">rpr.piotr.kapusta@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="tel:790655900" class="btn btn-gold flex-fill py-3">
+                        <i class="bi bi-telephone-fill me-2"></i>{% trans "Zadzwoń teraz" %}
+                    </a>
+                    <a href="mailto:rpr.piotr.kapusta@gmail.com" class="btn btn-outline-dark flex-fill py-3">
+                        <i class="bi bi-envelope me-2"></i>{% trans "Wyślij email" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

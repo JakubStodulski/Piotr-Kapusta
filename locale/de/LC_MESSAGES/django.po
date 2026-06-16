@@ -1,0 +1,237 @@
+# German translations
+msgid ""
+msgstr ""
+"Project-Id-Version: 1.0\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Strona główna"
+msgstr "Startseite"
+
+msgid "O mnie"
+msgstr "Über mich"
+
+msgid "Usługi"
+msgstr "Leistungen"
+
+msgid "Galeria"
+msgstr "Galerie"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Kontakt"
+msgstr "Kontakt"
+
+msgid "Radca Prawny"
+msgstr "Rechtsanwalt"
+
+msgid "Licencjonowany Radca Prawny"
+msgstr "Zugelassener Rechtsanwalt"
+
+msgid "Radca Prawny | Profesjonalna obsługa prawna"
+msgstr "Rechtsanwalt | Professionelle Rechtsberatung"
+
+msgid "Zapewniam kompleksową obsługę prawną dla osób fizycznych i przedsiębiorców. Doświadczenie, profesjonalizm i indywidualne podejście do każdej sprawy."
+msgstr "Ich biete umfassende Rechtsberatung für Privatpersonen und Unternehmen. Erfahrung, Professionalität und individueller Ansatz für jeden Fall."
+
+msgid "Skontaktuj się"
+msgstr "Kontaktieren Sie mich"
+
+msgid "Nasze usługi"
+msgstr "Unsere Leistungen"
+
+msgid "lat doświadczenia"
+msgstr "Jahre Erfahrung"
+
+msgid "obsłużonych klientów"
+msgstr "zufriedene Kunden"
+
+msgid "skuteczność"
+msgstr "Erfolgsquote"
+
+msgid "Czym się zajmuję"
+msgstr "Was ich tue"
+
+msgid "Zakres usług prawnych"
+msgstr "Rechtsdienstleistungen"
+
+msgid "Kompleksowa obsługa prawna dopasowana do Twoich potrzeb"
+msgstr "Umfassende Rechtsberatung, auf Ihre Bedürfnisse zugeschnitten"
+
+msgid "Zapytaj o usługę"
+msgstr "Über Leistungen anfragen"
+
+msgid "Zobacz wszystkie usługi"
+msgstr "Alle Leistungen anzeigen"
+
+msgid "Biografia"
+msgstr "Biografie"
+
+msgid "Certyfikowany"
+msgstr "Zertifiziert"
+
+msgid "Poznaj mnie lepiej"
+msgstr "Mehr über mich"
+
+msgid "Zdjęcia"
+msgstr "Fotos"
+
+msgid "Zapraszamy do galerii zdjęć z naszej kancelarii"
+msgstr "Willkommen in der Galerie unserer Kanzlei"
+
+msgid "Zobacz całą galerię"
+msgstr "Vollständige Galerie"
+
+msgid "Aktualności"
+msgstr "Neuigkeiten"
+
+msgid "Blog prawniczy"
+msgstr "Rechtsblog"
+
+msgid "Najnowsze artykuły i aktualności prawne"
+msgstr "Neueste Rechtsbeiträge und Neuigkeiten"
+
+msgid "Przejdź do bloga"
+msgstr "Zum Blog"
+
+msgid "Opinie"
+msgstr "Bewertungen"
+
+msgid "Co mówią klienci"
+msgstr "Was Kunden sagen"
+
+msgid "Potrzebujesz pomocy prawnej?"
+msgstr "Benötigen Sie Rechtshilfe?"
+
+msgid "Skontaktuj się ze mną. Pierwsza konsultacja jest bezpłatna."
+msgstr "Kontaktieren Sie mich. Das erste Beratungsgespräch ist kostenlos."
+
+msgid "Napisz do mnie"
+msgstr "Schreiben Sie mir"
+
+msgid "Język:"
+msgstr "Sprache:"
+
+msgid "Szybkie linki"
+msgstr "Schnelllinks"
+
+msgid "Wszelkie prawa zastrzeżone."
+msgstr "Alle Rechte vorbehalten."
+
+msgid "Kancelaria Radcy Prawnego"
+msgstr "Rechtsanwaltskanzlei"
+
+msgid "Przewiń na górę"
+msgstr "Nach oben scrollen"
+
+msgid "Formularz"
+msgstr "Formular"
+
+msgid "Wyślij wiadomość"
+msgstr "Nachricht senden"
+
+msgid "Lokalizacja"
+msgstr "Standort"
+
+msgid "Jak do nas dotrzeć?"
+msgstr "Wie finden Sie uns?"
+
+msgid "Telefon"
+msgstr "Telefon"
+
+msgid "Adres"
+msgstr "Adresse"
+
+msgid "Polska"
+msgstr "Polen"
+
+msgid "Godziny pracy"
+msgstr "Öffnungszeiten"
+
+msgid "Pon – Pt: 9:00 – 17:00"
+msgstr "Mo – Fr: 9:00 – 17:00"
+
+msgid "Sob – Niedz: zamknięte"
+msgstr "Sa – So: geschlossen"
+
+msgid "Zadzwoń teraz"
+msgstr "Jetzt anrufen"
+
+msgid "Wyślij email"
+msgstr "E-Mail senden"
+
+msgid "Zadzwoń"
+msgstr "Anrufen"
+
+msgid "Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się wkrótce."
+msgstr "Danke! Ihre Nachricht wurde gesendet. Wir werden uns bald melden."
+
+msgid "Doświadczenie zawodowe"
+msgstr "Berufserfahrung"
+
+msgid "Osiągnięcia"
+msgstr "Errungenschaften"
+
+msgid "Lat doświadczenia"
+msgstr "Jahre Erfahrung"
+
+msgid "Zadowolonych klientów"
+msgstr "Zufriedene Kunden"
+
+msgid "Czas odpowiedzi"
+msgstr "Antwortzeit"
+
+msgid "Kancelaria"
+msgstr "Kanzlei"
+
+msgid "Nasza kancelaria"
+msgstr "Unsere Kanzlei"
+
+msgid "Umów wizytę"
+msgstr "Termin buchen"
+
+msgid "Alle"
+msgstr "Alle"
+
+msgid "Wszystkie"
+msgstr "Alle"
+
+msgid "Czytaj dalej"
+msgstr "Weiterlesen"
+
+msgid "Powrót do bloga"
+msgstr "Zurück zum Blog"
+
+msgid "Udostępnij:"
+msgstr "Teilen:"
+
+msgid "Powiązane artykuły"
+msgstr "Verwandte Artikel"
+
+msgid "Potrzebujesz porady prawnej?"
+msgstr "Benötigen Sie einen Rechtsrat?"
+
+msgid "Zadzwoń lub napisz — pierwsza konsultacja jest bezpłatna."
+msgstr "Rufen Sie an oder schreiben Sie — das erste Gespräch ist kostenlos."
+
+msgid "Napisz"
+msgstr "Schreiben"
+
+msgid "Umów konsultację"
+msgstr "Beratung buchen"
+
+msgid "Bezpieczeństwo"
+msgstr "Sicherheit"
+
+msgid "Punktualność"
+msgstr "Pünktlichkeit"
+
+msgid "Indywidualne podejście"
+msgstr "Individuelle Betreuung"
+
+msgid "Skuteczność"
+msgstr "Effektivität"

@@ -1,0 +1,84 @@
+{% extends 'website/base.html' %}
+{% load i18n static %}
+
+{% block title %}{{ post.title }} | Piotr Kapusta{% endblock %}
+{% block meta_description %}{{ post.excerpt|default:post.content|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero {% if post.image %}has-bg-image{% endif %}" {% if post.image %}style="background-image:url('{{ post.image.url }}');"{% else %}style="background-image:url('{% static 'website/images/gavel.jpg' %}');"{% endif %}>
+    <div class="page-hero-overlay"></div>
+    <div class="container position-relative z-1 text-center text-white py-5">
+        <div data-aos="fade-up">
+            {% if post.category %}<span class="badge badge-gold mb-3 fs-6">{{ post.category.name }}</span>{% endif %}
+            <h1 class="display-5 fw-bold mb-3">{{ post.title }}</h1>
+            <div class="d-flex justify-content-center gap-3 text-white-50 small">
+                <span><i class="bi bi-person me-1"></i>{{ post.author.get_full_name|default:post.author.username }}</span>
+                <span><i class="bi bi-calendar3 me-1"></i>{{ post.published_at|date:"d.m.Y" }}</span>
+            </div>
+            <nav aria-label="breadcrumb" class="mt-3">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-gold text-decoration-none">{% trans "Strona główna" %}</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'blog' %}" class="text-gold text-decoration-none">{% trans "Blog" %}</a></li>
+                    <li class="breadcrumb-item active text-white-50">{{ post.title|truncatewords:5 }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-8" data-aos="fade-up">
+                <article class="blog-article">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid rounded-3 mb-4 w-100 shadow">
+                    {% endif %}
+                    <div class="blog-content">
+                        {{ post.content|linebreaks }}
+                    </div>
+                    <hr class="my-5">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{% url 'blog' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>{% trans "Powrót do bloga" %}</a>
+                        <div class="share-links d-flex gap-2">
+                            <span class="text-muted small me-2">{% trans "Udostępnij:" %}</span>
+                            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-facebook"></i></a>
+                            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
+                <div class="blog-sidebar">
+                    <!-- Contact CTA -->
+                    <div class="sidebar-cta-card mb-4">
+                        <div class="text-center">
+                            <img src="{% static 'website/images/piotr_dark.jpg' %}" alt="Piotr Kapusta" class="rounded-circle sidebar-avatar mb-3">
+                            <h5 class="fw-bold">Piotr Kapusta</h5>
+                            <p class="text-muted small mb-3">{% trans "Radca Prawny" %}</p>
+                            <a href="{% url 'contact' %}" class="btn btn-gold btn-sm w-100 mb-2"><i class="bi bi-envelope me-2"></i>{% trans "Napisz do mnie" %}</a>
+                            <a href="tel:790655900" class="btn btn-outline-dark btn-sm w-100"><i class="bi bi-telephone me-2"></i>790 655 900</a>
+                        </div>
+                    </div>
+                    <!-- Related posts -->
+                    {% if related_posts %}
+                    <div class="sidebar-widget">
+                        <h6 class="fw-bold mb-3 text-uppercase letter-spacing">{% trans "Powiązane artykuły" %}</h6>
+                        {% for rpost in related_posts %}
+                        <div class="related-post-item mb-3">
+                            <a href="{{ rpost.get_absolute_url }}" class="text-decoration-none">
+                                <h6 class="text-dark mb-1 hover-gold">{{ rpost.title|truncatewords:10 }}</h6>
+                                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>{{ rpost.published_at|date:"d.m.Y" }}</small>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
