@@ -107,3 +107,9 @@ def robots_txt(request):
         f"Sitemap: https://{domain}/sitemap.xml",
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+def favicon(request):
+    from django.templatetags.static import static
+    from django.http import HttpResponseRedirect
+    return HttpResponseRedirect(static('website/images/favicon.ico'))

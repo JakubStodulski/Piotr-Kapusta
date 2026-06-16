@@ -16,6 +16,7 @@ urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', website_views.robots_txt, name='robots_txt'),
+    path('favicon.ico', website_views.favicon, name='favicon'),
 ]
 
 urlpatterns += i18n_patterns(

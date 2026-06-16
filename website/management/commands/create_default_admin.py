@@ -33,10 +33,25 @@ class Command(BaseCommand):
                 Service.objects.create(**s)
             self.stdout.write(self.style.SUCCESS('Services created.'))
 
-        # Seed gallery categories
+        # Seed gallery categories and images
         if not GalleryCategory.objects.exists():
             cat_office, _ = GalleryCategory.objects.get_or_create(name='Kancelaria', slug='kancelaria')
             cat_team, _ = GalleryCategory.objects.get_or_create(name='Zespół', slug='zespol')
+        else:
+            cat_office = GalleryCategory.objects.filter(slug='kancelaria').first()
+            cat_team = GalleryCategory.objects.filter(slug='zespol').first()
+
+        if not GalleryImage.objects.exists():
+            gallery_items = [
+                {'title': 'Biuro kancelarii', 'image': 'gallery/office_lamp.jpg', 'category': cat_office, 'order': 1},
+                {'title': 'Sala konferencyjna', 'image': 'gallery/gavel.jpg', 'category': cat_office, 'order': 2},
+                {'title': 'Piotr Kapusta - portret', 'image': 'gallery/piotr_bw.jpg', 'category': cat_team, 'order': 3},
+                {'title': 'Piotr Kapusta - ciemne tło', 'image': 'gallery/piotr_dark.jpg', 'category': cat_team, 'order': 4},
+                {'title': 'Piotr Kapusta - szare tło', 'image': 'gallery/piotr_grey.jpg', 'category': cat_team, 'order': 5},
+            ]
+            for item in gallery_items:
+                GalleryImage.objects.create(**item)
+            self.stdout.write(self.style.SUCCESS('Gallery images created.'))
 
         # Seed blog categories
         if not BlogCategory.objects.exists():
