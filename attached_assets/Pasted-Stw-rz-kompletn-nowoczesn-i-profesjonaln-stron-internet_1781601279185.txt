@@ -1,0 +1,202 @@
+Stwórz kompletną, nowoczesną i profesjonalną stronę internetową w Django 5.x dla Pana Piotra Kapusty.
+
+WAŻNE:
+Poniżej zostaną przesłane zdjęcia. Wykorzystaj wszystkie przesłane zdjęcia na stronie internetowej:
+
+* jako zdjęcie główne (Hero Section),
+* w galerii,
+* w sekcji „O mnie”,
+* w portfolio/realizacjach,
+* jako tła wybranych sekcji.
+
+TECHNOLOGIE:
+
+* Django 5.x
+* Python 3.12+
+* Bootstrap 5
+* HTML5
+* CSS3
+* JavaScript
+* SQLite
+* Możliwość późniejszej migracji do PostgreSQL
+* Responsywny design (komputery, tablety, telefony)
+
+WYMAGANIA OGÓLNE:
+
+* Nowoczesny i elegancki wygląd.
+* Animacje podczas przewijania strony.
+* Efekty hover.
+* Optymalizacja SEO.
+* Szybkie ładowanie.
+* Przyjazny interfejs użytkownika.
+* Wszystkie teksty przygotowane do tłumaczenia.
+
+OBSŁUGA WIELU JĘZYKÓW:
+Zaimplementuj pełne tłumaczenia strony przy użyciu Django i18n.
+
+Dostępne języki:
+
+1. Polski 🇵🇱
+2. English 🇬🇧
+3. Deutsch 🇩🇪
+4. 한국어 🇰🇷
+
+W prawym górnym rogu strony umieść przełącznik języków z flagami krajów.
+
+Po zmianie języka:
+
+* wszystkie treści strony mają zostać przetłumaczone,
+* menu ma zostać przetłumaczone,
+* formularz kontaktowy ma zostać przetłumaczony,
+* stopka ma zostać przetłumaczona.
+
+SEKCJE STRONY:
+
+1. STRONA GŁÓWNA
+
+* Duże zdjęcie główne.
+* Imię i nazwisko:
+  Piotr Kapusta
+* Profesjonalny slogan.
+* Przycisk „Kontakt”.
+* Krótki opis działalności.
+
+2. O MNIE
+
+* Zdjęcie Pana Piotra Kapusty.
+* Biografia.
+* Doświadczenie zawodowe.
+* Najważniejsze osiągnięcia.
+
+3. USŁUGI
+
+* Dynamiczna lista usług pobierana z bazy danych.
+* Możliwość dodawania nowych usług przez panel administratora.
+* Zdjęcie usługi.
+* Opis.
+* Cena (opcjonalnie).
+
+4. GALERIA
+
+* Wykorzystaj przesłane zdjęcia.
+* Lightbox po kliknięciu.
+* Kategorie zdjęć.
+
+5. AKTUALNOŚCI / BLOG
+
+* System wpisów.
+* Kategorie.
+* Zdjęcia.
+* Data publikacji.
+* Autor.
+
+6. OPINIE KLIENTÓW
+
+* Dodawanie opinii przez administratora.
+* Ocena 1–5 gwiazdek.
+* Karuzela opinii.
+
+7. KONTAKT
+
+Telefon:
+790 655 900
+
+Email:
+[rpr.piotr.kapusta@gmail.com](mailto:rpr.piotr.kapusta@gmail.com)
+
+Adres:
+ul. 1 Maja 5/2a
+57-200 Ząbkowice Śląskie
+Poland
+
+Sekcja kontaktowa ma zawierać:
+
+* formularz kontaktowy,
+* mapę Google,
+* dane kontaktowe,
+* przycisk zadzwoń,
+* przycisk wyślij email.
+
+STOPKA:
+
+* Dane kontaktowe.
+* Prawa autorskie.
+* Linki do mediów społecznościowych.
+* Przełącznik języków.
+
+PANEL ADMINISTRACYJNY:
+
+Utwórz zaawansowany panel administracyjny Django.
+
+Logowanie administratora:
+
+Login:
+admin
+
+Hasło:
+123
+
+UWAGA:
+Po pierwszym uruchomieniu aplikacji automatycznie utwórz użytkownika administratora:
+username = admin
+password = 123
+
+Panel administratora ma umożliwiać:
+
+* dodawanie zdjęć,
+* usuwanie zdjęć,
+* edycję zdjęć,
+* zarządzanie galerią,
+* zarządzanie usługami,
+* zarządzanie opiniami,
+* zarządzanie wpisami blogowymi,
+* zarządzanie treściami strony,
+* zarządzanie tłumaczeniami,
+* zmianę danych kontaktowych,
+* zmianę adresu email,
+* zmianę numeru telefonu,
+* zmianę adresu firmy.
+
+MODELE DJANGO:
+
+* SiteSettings
+* Service
+* GalleryImage
+* BlogCategory
+* BlogPost
+* Review
+* ContactMessage
+
+WYMAGANE PLIKI:
+
+* settings.py
+* urls.py
+* models.py
+* views.py
+* admin.py
+* forms.py
+* middleware.py
+* base.html
+* home.html
+* about.html
+* services.html
+* gallery.html
+* blog.html
+* blog_detail.html
+* contact.html
+
+DODATKOWO:
+
+* skonfiguruj Django Internationalization (i18n),
+* wygeneruj pliki tłumaczeń dla PL, EN, DE i KO,
+* dodaj favicon,
+* dodaj sitemap.xml,
+* dodaj robots.txt,
+* skonfiguruj statyczne pliki i media,
+* przygotuj projekt gotowy do uruchomienia komendą:
+
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+
+Wygeneruj kompletny kod całego projektu Django wraz ze strukturą katalogów i instrukcją uruchomienia.
