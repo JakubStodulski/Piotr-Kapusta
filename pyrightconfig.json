@@ -1,0 +1,25 @@
+{
+  "include": ["."],
+  "exclude": [
+    ".pythonlibs",
+    "staticfiles",
+    "media",
+    ".local",
+    "locale"
+  ],
+  "pythonVersion": "3.10",
+  "pythonPlatform": "Linux",
+  "typeCheckingMode": "basic",
+  "useLibraryCodeForTypes": true,
+  "reportMissingModuleSource": false,
+  "reportAttributeAccessIssue": "none",
+  "reportOptionalMemberAccess": "none",
+  "reportCallIssue": "none",
+  "reportOperatorIssue": "none",
+  "reportIndexIssue": "none",
+  "reportGeneralTypeIssues": "none",
+  "reportReturnType": "none",
+  "reportArgumentType": "none",
+  "venvPath": ".",
+  "venv": ".pythonlibs"
+}

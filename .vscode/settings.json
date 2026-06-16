@@ -1,0 +1,23 @@
+{
+  "python.defaultInterpreterPath": "/home/runner/workspace/.pythonlibs/bin/python",
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.extraPaths": [
+    "/home/runner/workspace/.pythonlibs/lib/python3.10/site-packages"
+  ],
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportAttributeAccessIssue": "none",
+    "reportOptionalMemberAccess": "none",
+    "reportGeneralTypeIssues": "none",
+    "reportCallIssue": "none",
+    "reportOperatorIssue": "none",
+    "reportIndexIssue": "none",
+    "reportReturnType": "none",
+    "reportArgumentType": "none",
+    "reportMissingModuleSource": "none"
+  },
+  "python.analysis.ignore": [
+    ".pythonlibs/**",
+    "staticfiles/**",
+    "media/**"
+  ]
+}

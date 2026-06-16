@@ -1,10 +1,13 @@
 from django.db import models
+from django.db.models.manager import Manager
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
 from django.contrib.auth.models import User
 
 
 class SiteSettings(models.Model):
+    objects: Manager['SiteSettings']
+
     phone = models.CharField(_('Telefon'), max_length=50, default='790 655 900')
     email = models.EmailField(_('Email'), default='rpr.piotr.kapusta@gmail.com')
     address = models.TextField(_('Adres'), default='ul. 1 Maja 5/2a\n57-200 Ząbkowice Śląskie\nPolska')
@@ -25,16 +28,18 @@ class SiteSettings(models.Model):
         verbose_name = _('Ustawienia strony')
         verbose_name_plural = _('Ustawienia strony')
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(_('Ustawienia strony'))
 
     @classmethod
-    def get_settings(cls):
+    def get_settings(cls) -> 'SiteSettings':
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
 
 
 class Service(models.Model):
+    objects: Manager['Service']
+
     title = models.CharField(_('Tytuł'), max_length=200)
     description = models.TextField(_('Opis'))
     price = models.CharField(_('Cena'), max_length=100, blank=True)
@@ -50,11 +55,13 @@ class Service(models.Model):
         verbose_name_plural = _('Usługi')
         ordering = ['order', 'title']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title
 
 
 class GalleryCategory(models.Model):
+    objects: Manager['GalleryCategory']
+
     name = models.CharField(_('Nazwa kategorii'), max_length=100)
     slug = models.SlugField(unique=True)
 
@@ -62,11 +69,13 @@ class GalleryCategory(models.Model):
         verbose_name = _('Kategoria galerii')
         verbose_name_plural = _('Kategorie galerii')
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
 
 class GalleryImage(models.Model):
+    objects: Manager['GalleryImage']
+
     title = models.CharField(_('Tytuł'), max_length=200)
     image = models.ImageField(_('Zdjęcie'), upload_to='gallery/')
     category = models.ForeignKey(GalleryCategory, on_delete=models.SET_NULL, null=True, blank=True,
@@ -81,11 +90,13 @@ class GalleryImage(models.Model):
         verbose_name_plural = _('Zdjęcia w galerii')
         ordering = ['order', '-created_at']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title
 
 
 class BlogCategory(models.Model):
+    objects: Manager['BlogCategory']
+
     name = models.CharField(_('Nazwa'), max_length=100)
     slug = models.SlugField(unique=True)
 
@@ -93,11 +104,13 @@ class BlogCategory(models.Model):
         verbose_name = _('Kategoria bloga')
         verbose_name_plural = _('Kategorie bloga')
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
 
 class BlogPost(models.Model):
+    objects: Manager['BlogPost']
+
     title = models.CharField(_('Tytuł'), max_length=300)
     slug = models.SlugField(unique=True)
     category = models.ForeignKey(BlogCategory, on_delete=models.SET_NULL, null=True, blank=True,
@@ -116,15 +129,17 @@ class BlogPost(models.Model):
         verbose_name_plural = _('Wpisy bloga')
         ordering = ['-published_at']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.title
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         from django.urls import reverse
         return reverse('blog_detail', kwargs={'slug': self.slug})
 
 
 class Review(models.Model):
+    objects: Manager['Review']
+
     RATING_CHOICES = [(i, str(i)) for i in range(1, 6)]
     author_name = models.CharField(_('Imię i nazwisko'), max_length=200)
     author_title = models.CharField(_('Stanowisko / firma'), max_length=200, blank=True)
@@ -138,11 +153,13 @@ class Review(models.Model):
         verbose_name_plural = _('Opinie')
         ordering = ['-created_at']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'{self.author_name} - {self.rating}★'
 
 
 class ContactMessage(models.Model):
+    objects: Manager['ContactMessage']
+
     name = models.CharField(_('Imię i nazwisko'), max_length=200)
     email = models.EmailField(_('Email'))
     phone = models.CharField(_('Telefon'), max_length=50, blank=True)
@@ -156,5 +173,5 @@ class ContactMessage(models.Model):
         verbose_name_plural = _('Wiadomości kontaktowe')
         ordering = ['-created_at']
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f'{self.name} - {self.subject}'
