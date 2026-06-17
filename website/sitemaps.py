@@ -23,3 +23,6 @@ class BlogPostSitemap(Sitemap):
 
     def lastmod(self, obj):
         return obj.updated_at
+
+    def location(self, obj):
+        return reverse('blog_detail', kwargs={'slug': obj.slug})

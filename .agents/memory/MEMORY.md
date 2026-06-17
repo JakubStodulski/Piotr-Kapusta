@@ -1,2 +1,4 @@
 - [Django i18n .mo compilation](django-i18n-mo.md) — msgfmt (gettext) unavailable on NixOS; use `pip install polib` then `po.save_as_mofile()` to compile translations.
 - [Django iframe blocking on Replit](django-iframe-block.md) — SecurityMiddleware sends Cross-Origin-Opener-Policy: same-origin which blocks Replit canvas preview iframes.
+- [Django i18n without URL prefixes](django-i18n-cookies.md) — Removed `i18n_patterns` and use session-based language switching via cookie. URLs stay the same regardless of language; Django `LocaleMiddleware` reads the cookie. Better for SEO and simpler URLs.
+- [Admin login template override](django-admin-login-template.md) — Override `admin/login.html` in project templates (not `admin/base_site.html` override) to avoid Bootstrap icon conflict. Use standalone HTML template with custom styling. The login template extends from nothing for full control; use `{{ app_path }}` and `{{ next }}` context variables.

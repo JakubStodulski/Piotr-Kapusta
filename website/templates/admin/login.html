@@ -1,0 +1,156 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans "Logowanie" %} | {% trans "Kancelaria Radcy Prawnego - Panel Administracyjny" %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'website/images/favicon.ico' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        .login-card {
+            background: rgba(255,255,255,0.97);
+            border-radius: 16px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+            max-width: 420px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            margin: 2rem;
+        }
+        .login-logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .login-logo i {
+            font-size: 3rem;
+            color: #c9a84c;
+        }
+        .login-title {
+            text-align: center;
+            color: #1a1a2e;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 0.25rem;
+        }
+        .login-subtitle {
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #c9a84c;
+            box-shadow: 0 0 0 3px rgba(201,162,76,0.2);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #c9a84c, #b08c35);
+            color: #fff;
+            border: none;
+            padding: 0.9rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201,162,76,0.4);
+            color: #fff;
+        }
+        .alert-error {
+            background: #dc3545;
+            color: #fff;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+        .back-link a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            color: #c9a84c;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-logo">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <div class="login-title">{% trans "Kancelaria Radcy Prawnego" %}</div>
+        <div class="login-subtitle">{% trans "Panel Administracyjny" %}</div>
+
+        {% if form.errors and not form.non_field_errors %}
+            <div class="alert-error">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>{% trans "Podano błędne dane. Sprawdź login i hasło." %}
+            </div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div class="alert-error">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{{ app_path }}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="mb-3">
+                <label for="id_username" class="form-label">{% trans "Nazwa użytkownika" %}</label>
+                <input type="text" name="username" id="id_username" class="form-control" placeholder="admin" autofocus required>
+            </div>
+
+            <div class="mb-4">
+                <label for="id_password" class="form-label">{% trans "Hasło" %}</label>
+                <input type="password" name="password" id="id_password" class="form-control" placeholder="123" required>
+            </div>
+
+            {% url 'admin_password_reset' as password_reset_url %}
+            {% if password_reset_url %}
+                <div class="mb-3 text-end">
+                    <a href="{{ password_reset_url }}" class="small text-muted">{% trans "Zapomniałeś hasła?" %}</a>
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-login">{% trans "Zaloguj się" %}</button>
+        </form>
+
+        <div class="back-link">
+            <a href="{% url 'home' %}"><i class="bi bi-arrow-left me-1"></i>{% trans "Wróć na stronę główną" %}</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
