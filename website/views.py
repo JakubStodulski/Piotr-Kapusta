@@ -85,17 +85,7 @@ def blog_detail(request, slug):
 
 def contact(request):
     settings = SiteSettings.get_settings()
-    if request.method == 'POST':
-        form = ContactForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, _('Dziękujemy! Twoja wiadomość została wysłana. Skontaktujemy się wkrótce.'))
-            return redirect('contact')
-        else:
-            messages.error(request, _('Wystąpił błąd. Sprawdź formularz i spróbuj ponownie.'))
-    else:
-        form = ContactForm()
-    context = {'settings': settings, 'form': form}
+    context = {'settings': settings}
     return render(request, 'website/contact.html', context)
 
 

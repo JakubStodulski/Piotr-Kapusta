@@ -89,8 +89,6 @@ USE_TZ = True
 LANGUAGES = [
     ('pl', _('Polski')),
     ('en', _('English')),
-    ('de', _('Deutsch')),
-    ('ko', _('한국어')),
 ]
 
 LOCALE_PATHS = [

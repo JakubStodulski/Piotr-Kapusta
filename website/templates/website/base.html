@@ -80,12 +80,6 @@
                         <button type="submit" name="language" value="en" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'en' %}active{% endif %}" title="English">
                             🇬🇧
                         </button>
-                        <button type="submit" name="language" value="de" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'de' %}active{% endif %}" title="Deutsch">
-                            🇩🇪
-                        </button>
-                        <button type="submit" name="language" value="ko" class="btn btn-sm lang-btn {% if LANGUAGE_CODE == 'ko' %}active{% endif %}" title="한국어">
-                            🇰🇷
-                        </button>
                     </div>
                 </form>
             </div>
@@ -171,8 +165,6 @@
                         <small class="text-muted">{% trans "Język:" %}</small>
                         <button type="submit" name="language" value="pl" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'pl' %}active{% endif %}">🇵🇱 PL</button>
                         <button type="submit" name="language" value="en" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'en' %}active{% endif %}">🇬🇧 EN</button>
-                        <button type="submit" name="language" value="de" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'de' %}active{% endif %}">🇩🇪 DE</button>
-                        <button type="submit" name="language" value="ko" class="btn btn-sm lang-btn-footer {% if LANGUAGE_CODE == 'ko' %}active{% endif %}">🇰🇷 KO</button>
                     </div>
                 </form>
             </div>
@@ -185,7 +177,8 @@
             <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
                 <small class="text-muted">
                     <a href="{% url 'django.contrib.sitemaps.views.sitemap' %}" class="text-muted text-decoration-none me-2">Sitemap</a>
-                    <a href="{% url 'robots_txt' %}" class="text-muted text-decoration-none">Robots.txt</a>
+                    <a href="{% url 'robots_txt' %}" class="text-muted text-decoration-none me-2">Robots.txt</a>
+                    <a href="{% url 'admin:index' %}" class="text-muted text-decoration-none"><i class="bi bi-shield-lock-fill me-1"></i>Admin</a>
                 </small>
             </div>
         </div>
