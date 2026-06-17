@@ -113,6 +113,15 @@ body {
     color: var(--gold) !important;
 }
 
+/* Admin nav link */
+.nav-admin-link {
+    color: var(--gold) !important;
+    font-weight: 600;
+}
+.nav-admin-link:hover {
+    color: #fff !important;
+}
+
 /* Language buttons */
 .lang-btn {
     background: transparent;
